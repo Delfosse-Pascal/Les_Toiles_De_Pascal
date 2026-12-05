@@ -1,0 +1,10 @@
+file:///C:/wamp64/www/scripts/presentationdepascal/index.html
+file:///C:/wamp64/www/scripts/lestoilesalbum/index.html
+file:///C:/wamp64/www/scripts/reseausociauxdepascal/index.html
+
+
+http://lestoilesdepascal.sytes.net/scripts/presentationdepascal/index.html
+http://lestoilesdepascal.sytes.net/scripts/lestoilesalbum/index.html
+http://lestoilesdepascal.sytes.net/scripts/reseausociauxdepascal/index.html
+
+http://lestoilesdepascal.be/scripts/222.jpg

@@ -1,0 +1,74 @@
+
+<!-- === Début de la bannière Les Toiles de Pascal === -->
+<div id="banniere-pascal">
+  <img id="banniere-image" src="" alt="Les Toiles de Pascal">
+</div>
+
+<style>
+  #banniere-pascal {
+    width: 1500px;
+    height: 150px;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  }
+
+  #banniere-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+  }
+
+  #banniere-image.visible {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  async function chargerImages() {
+    try {
+      const reponse = await fetch('Les_Toiles_De_Pascal_liste.txt');
+      const texte = await reponse.text();
+      const fichiers = texte.split(/\r?\n/).filter(ligne => ligne.trim() !== "");
+      return fichiers;
+    } catch (erreur) {
+      console.error("Erreur lors du chargement de la liste :", erreur);
+      return [];
+    }
+  }
+
+  async function demarrerBanniere() {
+    const images = await chargerImages();
+    if (images.length === 0) return;
+
+    const img = document.getElementById('banniere-image');
+
+    function changerImage() {
+      const aleatoire = Math.floor(Math.random() * images.length);
+      const chemin = 'Les_Bannieres_De_Pascal/' + images[aleatoire];
+      const nouvelleImage = new Image();
+      nouvelleImage.src = chemin;
+
+      nouvelleImage.onload = () => {
+        img.classList.remove('visible');
+        setTimeout(() => {
+          img.src = chemin;
+          img.classList.add('visible');
+        }, 500);
+      };
+    }
+
+    changerImage();
+    setInterval(changerImage, 5000);
+  }
+
+  window.addEventListener('DOMContentLoaded', demarrerBanniere);
+</script>
+<!-- === Fin de la bannière Les Toiles de Pascal === -->

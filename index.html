@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+  <title>Le site de Pascal Delfosse - Artiste Contemporain</title>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+                          
+<!-- Lier le menu social -->
+  <link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css"><script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+
+<!-- menu social --> 
+  <nav class="social-menu">
+    <ul>
+      <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+      <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+      <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+      <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+      
+      <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+    </ul> 
+  </nav>
+
+<!-- Lier le fichier JavaScript du menu -->
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script><link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+    
+</head>
+
+<body>
+
+<!-- Le menu sera injecté ici -->
+<header></header>
+
+
+
+
+
+
+	</body></p>
+	<table border="0" width="100%" cellspacing="0" cellpadding="0">
+		<tr>
+			<td>
+			<p align="center">
+			<a href="https://lestoilesdepascal.be/Les_Toiles_De_Pascal/presentationdepascal/index.html">
+
+<img border="0" src="presentationdepascal.jpg" width="1200" height="600"></a></td>
+		</tr>
+		<tr>
+			<td>
+			<p align="center">
+
+<a href="https://lestoilesdepascal.be/Les_Toiles_De_Pascal/lestoilesalbum/index.html">
+
+<img border="0" src="lestoilesalbum.jpg" width="1200" height="600"></a></td>
+		</tr>
+		<tr>
+			<td>
+			<p align="center">
+
+<a href="https://lestoilesdepascal.be/Les_Toiles_De_Pascal/reseausociauxdepascal/index.html">
+
+<img border="0" src="reseausociauxdepascal.jpg" width="1200" height="600"></a></td>
+		</tr>
+	</table>
+	<p align="center">
+
+<body bgcolor="#C0C0C0" background="https://lestoilesdepascal.be/Les_Toiles_De_Pascal/222.jpg">
+
+</p>
+
+</body>
+	<p align="center"></p>
+
+<p align="center">
+
+<body bgcolor="#C0C0C0" background="https://lestoilesdepascal.be/lestoilesalbum/222.jpg">
+
+&nbsp;</p>
+
+						<p align="center"><a href="https://lestoilesdepascal.tumblr.com" class="icon fa fa-tumblr"><span class="label">
+						Tumblr</span></a></li>&nbsp;&nbsp;
+
+						<a href="https://www.flickr.com/photos/delfossepascal" class="icon fa-pinterest">
+
+						<span class="label">Flickr</span></a></li>&nbsp;&nbsp;
+
+						<a href="https://fr.pinterest.com/pascal509" class="icon fa-pinterest">
+
+						<span class="label">Pinterest</span></a></li>&nbsp;&nbsp;
+
+						<a href="https://www.artmajeur.com/pascal-delfosse" class="icon fa-twitter">
+
+						<span class="label">Artmajeur</span></a></li>&nbsp;&nbsp;
+
+						<a href="https://www.youtube.com/c/DelfossePascal" class="icon fa fa-youtube">
+
+						<span class="label">Youtube</span></a></li>&nbsp;&nbsp;
+
+						<a href="https://x.com/PascalDelfossee" class="icon fa-twitter">
+
+						<span class="label">Twitter</span></a></li>&nbsp;&nbsp;
+
+
+<script>
+    function getRandomPastelColor() {
+        const r = Math.floor(Math.random() * 96 + 160); // 160-255 (pastels plus doux)
+        const g = Math.floor(Math.random() * 96 + 160);
+        const b = Math.floor(Math.random() * 96 + 160);
+        return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function applyColorTransition(element, newColor) {
+        element.style.transition = 'background-color 5s linear, color 5s linear';
+        element.style.backgroundColor = newColor;
+        
+        if(element === document.body) {
+            element.style.color = getTextColor(newColor);
+        }
+    }
+
+    function getTextColor(bgColor) {
+        const rgb = bgColor.match(/\d+/g);
+        const brightness = (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000;
+        return brightness > 150 ? 'rgba(20, 20, 20, 0.9)' : 'rgba(255, 255, 255, 0.95)';
+    }
+
+    function changeColors() {
+        // Transition douce du fond
+        applyColorTransition(document.body, getRandomPastelColor());
+        
+        // Transition des cellules avec décalage
+        const cells = document.querySelectorAll('td');
+        let delay = 0;
+        
+        cells.forEach(cell => {
+            setTimeout(() => {
+                applyColorTransition(cell, getRandomPastelColor());
+            }, delay);
+            delay += 200; // Décalage de 200ms entre chaque cellule
+        });
+    }
+
+    // Démarrer le cycle (toutes les 15 secondes)
+    changeColors();
+    setInterval(changeColors, 2000);
+
+    // Style initial
+    document.head.insertAdjacentHTML('beforeend', `
+        <style>
+            body, td {
+                transition: background-color 2s linear, color 3s linear !important;
+            }
+            body {
+                background-color: ${getRandomPastelColor()};
+                color: ${getTextColor(document.body.style.backgroundColor)};
+            }
+            td {
+                background-color: ${getRandomPastelColor()};
+            }
+        </style>
+    `);
+</script>
+   
+   
+   
+</body>
+</html>
